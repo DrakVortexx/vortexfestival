@@ -1,1 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the Vortex Festival lineup, event details, and ticket prices.">
+    <title>Vortex Festival | Benji Drake Presents</title>
+    <style>
+        :root {
+            --bg-dark: #090612;
+            --bg-card: #140e26;
+            --neon-purple: #b829ea;
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff2a85;
+            --text-main: #ffffff;
+            --text-muted: #a9a2c2;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 80px 20px 60px;
+            border-bottom: 2px solid rgba(184, 41, 234, 0.3);
+            background: radial-gradient(circle at center, #25134d 0%, var(--bg-dark) 75%);
+            text-align: center;
+        }
+
+        .presenter {
+            margin-bottom: 10px;
+            color: var(--neon-cyan);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+            background-clip: text;
+            color: transparent;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .headliners {
+            margin-bottom: 20px;
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .headliners span {
+            color: var(--neon-pink);
+        }
+
+        .perks {
+            display: inline-block;
+            padding: 10px 25px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .info-box {
+            padding: 25px;
+            border: 1px solid rgba(184, 41, 234, 0.25);
+            border-radius: 14px;
+            background: var(--bg-card);
+            text-align: center;
+        }
+
+        .info-box h2 {
+            margin-bottom: 10px;
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .info-box p {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .ticket-price {
+            color: var(--neon-pink);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .section-title {
+            margin-bottom: 35px;
+            color: var(--text-main);
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .lineup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+            gap: 25px;
+        }
+
+        .artist-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            background: var(--bg-card);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .artist-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--neon-purple);
+        }
+
+        .artist-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .artist-name {
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .artist-fee {
+            flex-shrink: 0;
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: rgba(0, 240, 255, 0.12);
+            color: var(--neon-cyan);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .setlist-label {
+            margin-bottom: 10px;
+            color: var(--neon-pink);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .song-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .song-tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: #05030a;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--neon-cyan);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        footer a:hover,
+        footer a:focus-visible {
+            text-decoration: underline;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <p class="presenter">Benji Drake Presents</p>
+        <h1>Vortex Festival</h1>
+        <p class="headliners">
+            Featuring Special Performances By<br>
+            <span>Lil Tecca</span> &bull; <span>Tame Impala</span> &bull; <span>Tate McRae</span>
+        </p>
+        <p class="perks">Live Music &bull; Food Trucks &bull; Drinks &bull; More!</p>
+    </header>
+
+    <main class="container">
+        <section class="info-grid" aria-label="Event details and tickets">
+            <div class="info-box">
+                <h2>Location</h2>
+                <p>123 Place, Vortex Road<br>Las Vegas, Nevada</p>
+            </div>
+            <div class="info-box">
+                <h2>Festival Hours</h2>
+                <p>Gates Open: 1:00 PM<br>Gates Close: 11:00 PM</p>
+            </div>
+        </section>
+
+        <section aria-labelledby="lineup-title">
+            <h2 class="section-title" id="lineup-title">Official Artist Lineup</h2>
+            <div class="lineup-grid">
+                <article class="artist-card">
+                    <div class="artist-header">
+                        <h3 class="artist-name">1. Lil Tecca</h3>
+                    </div>
+                    <p class="setlist-label">Setlist</p>
+                    <div class="song-tags" aria-label="Lil Tecca setlist">
+                        <span class="song-tag">Ransom</span><span class="song-tag">Dark Thoughts</span>
+                        <span class="song-tag">Boys Don’t Cry</span><span class="song-tag">Did it again</span>
+                        <span class="song-tag">500lbs</span><span class="song-tag">Amigo</span>
+                        <span class="song-tag">VIRGO</span><span class="song-tag">Insecurities</span>
+                        <span class="song-tag">LOT OF ME</span><span class="song-tag">Love Me</span>
+                        <span class="song-tag">Monday to Sunday</span><span class="song-tag">Dead or Alive</span>
+                        <span class="song-tag">TEC</span><span class="song-tag">Back it Up</span>
+                        <span class="song-tag">Tic Toc</span><span class="song-tag">NEVER LAST</span>
+                        <span class="song-tag">FLOWERS</span><span class="song-tag">I CANT LET GO</span>
+                        <span class="song-tag">BAD TIME</span><span class="song-tag">MONEY ON ME</span>
+                    </div>
+                </article>
+
+                <article class="artist-card">
+                    <div class="artist-header">
+                        <h3 class="artist-name">2. Kendrick Lamar</h3>
+                    </div>
+                        </article>
+
+                <article class="artist-card">
+                    <div class="artist-header">
+                        <h3 class="artist-name">3. Tate McRae</h3>
+                    </div>
+                    <p class="setlist-label">Setlist</p>
+                    <div class="song-tags" aria-label="Tate McRae setlist">
+                        <span class="song-tag">Sports Car</span><span class="song-tag">greedy</span>
+                        <span class="song-tag">Greenlight</span><span class="song-tag">Nostalgia</span>
+                        <span class="song-tag">Means I care</span><span class="song-tag">Revolving Door</span>
+                        <span class="song-tag">Signs</span><span class="song-tag">Like I do</span>
+                        <span class="song-tag">It’s ok I’m ok</span><span class="song-tag">grave</span>
+                        <span class="song-tag">exes</span><span class="song-tag">run for the hills</span>
+                        <span class="song-tag">want that too</span><span class="song-tag">messier</span>
+                        <span class="song-tag">were not alike</span><span class="song-tag">2 hands</span>
+                    </div>
+                </article>
+
+                <article class="artist-card">
+                    <div class="artist-header">
+                        <h3 class="artist-name">4. Dream</h3>
+                    </div>
+                        </article>
+
+                <article class="artist-card">
+                    <div class="artist-header">
+                        <h3 class="artist-name">5. Noah Kahan</h3>
+                    </div>
+                        </article>
+
+                <article class="artist-card">
+                    <div class="artist-header">
+                        <h3 class="artist-name">6. Maroon 5</h3>
+                    </div>
+                        </article>
+
+                <article class="artist-card">
+                    <div class="artist-header">
+                        <h3 class="artist-name">7. Tame Impala</h3>
+                    </div>
+                    <p class="setlist-label">Setlist</p>
+                    <div class="song-tags" aria-label="Tame Impala setlist">
+                        <span class="song-tag">Loser</span><span class="song-tag">Dracula</span>
+                        <span class="song-tag">The less I know the better</span><span class="song-tag">One more year</span>
+                        <span class="song-tag">Instant Destiny</span><span class="song-tag">Borderline</span>
+                        <span class="song-tag">Breathe deeper</span><span class="song-tag">On track</span>
+                        <span class="song-tag">Is it true</span><span class="song-tag">No reply</span>
+                        <span class="song-tag">Peace of heaven</span><span class="song-tag">Ethereal connection</span>
+                    </div>
+                </article>
+
+                <article class="artist-card">
+                    <div class="artist-header">
+                        <h3 class="artist-name">8. Rihanna</h3>
+                    </div>
+                        </article>
+
+                <article class="artist-card">
+                    <div class="artist-header">
+                        <h3 class="artist-name">9. Lola Young</h3>
+                    </div>
+                        </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
